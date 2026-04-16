@@ -1,130 +1,231 @@
-🧠 AI Agentic QA System
+# 🧠 AI Agentic QA System (MCP Architecture)
 
-An AI-powered QA automation system that performs API testing, UI testing, and intelligent validation using LLMs.
+An intelligent QA automation system built using **Agentic AI + MCP (Multi-Component Processing)** architecture.
 
-🚀 Overview
+This system combines:
 
-This project is a multi-agent QA system where:
+* 🔌 API Testing
+* 🌐 UI Testing (Playwright)
+* 🤖 AI-based Validation (Ollama - Phi3)
+* 📊 Dashboard Visualization (Streamlit)
 
-🔌 API tests are executed using requests
-🌐 UI tests are executed using Playwright
-🧠 AI validates results using a local LLM (Ollama - phi3)
-📊 Results are saved and visualized in a dashboard
-🏗️ Architecture
-Test Design Agent → Execution Agent → AI Validation Agent → Report → Dashboard
-Test Design Agent → creates test cases
-Execution Agent → runs API + UI tests
-AI Validation Agent → analyzes results
-Dashboard → visualizes output
-📁 Project Structure
-ai-qa-agentic-system1/
+---
+
+## 🚀 Features
+
+* Automated API testing (ReqRes API)
+* UI automation using Playwright
+* AI-powered validation of test results
+* Confidence-based scoring system
+* JSON report generation (`report.json`)
+* Interactive dashboard using Streamlit
+* MCP-based multi-agent orchestration
+
+---
+
+## 🏗️ MCP-Based Architecture
+
+This system follows an **MCP (Multi-Component Processing)** architecture, where independent agents are orchestrated by a central controller.
+
+```
+        User Input (Requirements)
+                    ↓
+            MCP Controller (qa_graph)
+                    ↓
+    ┌──────────────┼──────────────┐
+    ↓              ↓              ↓
+Test Designer   Execution Agent   UI MCP Agent
+                    ↓
+        ┌──────────┴──────────┐
+        ↓                     ↓
+     API Tests           UI Tests (Playwright)
+                    ↓
+            AI Validation Agent
+                    ↓
+            Report Generator
+                    ↓
+            Streamlit Dashboard
+```
+
+---
+
+## 🧠 Agents
+
+### 1. Test Designer Agent
+
+* Generates API and UI test cases from requirements
+
+### 2. Execution Agent
+
+* Runs API tests
+* Delegates UI tests to UI agent
+
+### 3. UI MCP Agent
+
+* Handles UI automation
+* Uses Playwright for browser control
+
+### 4. AI Validation Agent
+
+* Uses local LLM via Ollama (Phi3)
+* Validates results
+* Assigns PASS/FAIL + confidence score
+
+### 5. MCP Controller (qa_graph)
+
+* Orchestrates all agents
+* Controls execution flow
+
+---
+
+## 📁 Project Structure
+
+```
+ai-qa-agentic-system/
 │
 ├── agents/
-│   ├── ai_util.py
-│   ├── ai_validation_agent.py
 │   ├── execution_agent.py
-│   ├── mcp_controller.py
-│   ├── test_design_agent.py
-│   ├── ui_ai_brain.py
-│   ├── ui_mcp_agent.py
-│   ├── ui_runner.py
 │   ├── ui_testing_agent.py
+│   ├── ai_validation_agent.py
+│   ├── ui_ai_brain.py
+│   └── ui_mcp_agent.py
 │
 ├── workflows/
-│   └── qa_graph.py
+│   └── qa_graph.py   # MCP Controller
 │
-├── main.py
-├── dashboard.py
-├── report.json
-└── README.md
-⚙️ Setup
-1. Create Virtual Environment
+├── main.py           # Entry point
+├── ui_runner.py      # UI-only execution
+├── dashboard.py      # Streamlit dashboard
+├── report.json       # Generated output (ignored in git)
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+---
+
+## ⚙️ Setup
+
+### 1. Clone Repository
+
+```bash
+git clone <your-repo-url>
+cd ai-qa-agentic-system
+```
+
+### 2. Create Virtual Environment
+
+```bash
 python -m venv .venv
-.venv\Scripts\activate
-2. Install Dependencies
-pip install requests streamlit playwright langgraph
-3. Install Playwright Browsers
+.venv\Scripts\activate   # Windows
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
 playwright install
-4. Setup Ollama (LLM)
-Install Ollama from: https://ollama.com
-Pull model:
-ollama pull phi3
-Start server:
-ollama serve
-▶️ Run the Project
-Run Full QA Pipeline
+```
+
+---
+
+## 🤖 Setup AI (Ollama)
+
+Install Ollama and run:
+
+```bash
+ollama run phi3
+```
+
+Ensure it runs on:
+
+```
+http://localhost:11434
+```
+
+---
+
+## ▶️ Run Full QA Pipeline
+
+```bash
 python main.py
+```
 
-This will:
+Output:
 
-Run API tests
-Run UI tests
-Run AI validation
-Save results in report.json
-Run Dashboard
+* Console logs
+* `report.json` file
+
+---
+
+## 🎯 Run UI Agent Only
+
+```bash
+python ui_runner.py
+```
+
+---
+
+## 📊 Run Dashboard
+
+```bash
 streamlit run dashboard.py
-📊 Output
+```
 
-Results are stored in:
+---
 
-report.json
+## 🧪 Example Test Cases
 
-Includes:
+* GET users list
+* GET single user
+* POST login
+* UI login page validation
 
-Test results
-AI validation
-Confidence score
-Pass/Fail status
-🧠 AI Validation
+---
 
-AI checks:
+## 📊 Output Example
 
-Expected vs actual output
-Classifies issue (API/UI/Auth/System)
-Suggests fix
-Assigns confidence score (0–1)
+* API Results (status codes, response)
+* UI Results (pass/fail)
+* AI Validation:
 
-Score calculation:
+  * status (PASS / FAIL)
+  * reason
+  * category
+  * fix suggestion
+  * confidence score
+  * final score (0–100)
 
-score = confidence × 100
-⚠️ Notes
-API Issue (ReqRes)
+---
 
-ReqRes now requires API key → you may see:
+## ⚠️ Known Issues
 
-401 - missing_api_key
+* ReqRes API requires API key (returns 401 without it)
+* Local LLM (Phi3) may sometimes return inconsistent JSON
+* Playwright requires browser installation
+* UI tests depend on external site availability
 
-This is expected unless you add:
+---
 
-headers={"x-api-key": "your_key"}
-UI Testing
+## 🔮 Future Improvements
 
-Uses Playwright:
+* Parallel agent execution (async MCP)
+* Screenshot capture on UI failure
+* AI-based test generation from requirements
+* CI/CD integration (GitLab pipeline)
+* Docker containerization
+* Real-time dashboard updates
 
-Opens browser
-Runs login test
-Validates UI response
-📌 Current Capabilities
+---
 
-✅ API Testing
-✅ UI Testing
-✅ AI Validation
-✅ Scoring System
-✅ JSON Reporting
-✅ Dashboard
+## 👨‍💻 Author
 
-🔮 Future Improvements
-Parallel execution (MCP full async)
-Screenshot capture for UI failures
-CI/CD integration
-Test auto-generation using AI
-Advanced dashboard (charts, analytics)
-🏁 Summary
+AI Agentic QA System built using modern multi-agent architecture 🚀
 
-This project is a mini AI QA platform combining:
+---
 
-Automation
-AI reasoning
-UI + API testing
-Visualization
+## 📌 Note
 
+This project demonstrates an **MCP-inspired multi-agent system**, not a full production-grade MCP framework, but follows similar principles of modular orchestration and agent-based execution.
+
+---
