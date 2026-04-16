@@ -1,0 +1,168 @@
+{
+  "requirements": "Test Reqres API",
+  "results": [
+    {
+      "type": "api",
+      "input": "GET users list",
+      "expected": "200 OK",
+      "status_code": 401,
+      "output": {
+        "error": "missing_api_key",
+        "message": "The x-api-key header is required for this endpoint.",
+        "hint": "Create a free key at app.reqres.in and send it as x-api-key.",
+        "next_steps": [
+          "Go to app.reqres.in/api-keys to get your key",
+          "Add header: x-api-key: <your_key>",
+          "For app user endpoints, use Authorization: Bearer <session_token> instead"
+        ],
+        "docs_url": "https://app.reqres.in/docs#authentication",
+        "example_curl": "curl -H \"x-api-key: YOUR_API_KEY\" https://api.reqres.in/api/collections",
+        "_meta": {
+          "powered_by": "ReqRes",
+          "docs_url": "https://app.reqres.in/documentation",
+          "upgrade_url": "https://app.reqres.in/upgrade",
+          "example_url": "https://app.reqres.in/examples/notes-app",
+          "variant": "v1_a",
+          "message": "API key invalid or revoked. Create a new key in API Keys.",
+          "cta": {
+            "label": "Get a key",
+            "url": "https://app.reqres.in/api-keys"
+          },
+          "context": "invalid_key"
+        }
+      }
+    },
+    {
+      "type": "api",
+      "input": "GET single user",
+      "expected": "valid user object",
+      "status_code": 401,
+      "output": {
+        "error": "missing_api_key",
+        "message": "The x-api-key header is required for this endpoint.",
+        "hint": "Create a free key at app.reqres.in and send it as x-api-key.",
+        "next_steps": [
+          "Go to app.reqres.in/api-keys to get your key",
+          "Add header: x-api-key: <your_key>",
+          "For app user endpoints, use Authorization: Bearer <session_token> instead"
+        ],
+        "docs_url": "https://app.reqres.in/docs#authentication",
+        "example_curl": "curl -H \"x-api-key: YOUR_API_KEY\" https://api.reqres.in/api/collections",
+        "_meta": {
+          "powered_by": "ReqRes",
+          "docs_url": "https://app.reqres.in/documentation",
+          "upgrade_url": "https://app.reqres.in/upgrade",
+          "example_url": "https://app.reqres.in/examples/notes-app",
+          "variant": "v1_a",
+          "message": "API key invalid or revoked. Create a new key in API Keys.",
+          "cta": {
+            "label": "Get a key",
+            "url": "https://app.reqres.in/api-keys"
+          },
+          "context": "invalid_key"
+        }
+      }
+    },
+    {
+      "type": "api",
+      "input": "POST login",
+      "expected": "token received",
+      "status_code": 401,
+      "output": {
+        "error": "missing_api_key",
+        "message": "The x-api-key header is required for this endpoint.",
+        "hint": "Send x-api-key for admin calls (/api/*) or Authorization: Bearer <token> for app-user calls (/app/*).",
+        "next_steps": [
+          "Go to app.reqres.in/api-keys to get your key",
+          "Add header: x-api-key: <your_key>",
+          "For app user endpoints, use Authorization: Bearer <session_token> instead"
+        ],
+        "docs_url": "https://app.reqres.in/docs#authentication",
+        "example_curl": "curl -H \"x-api-key: YOUR_API_KEY\" https://api.reqres.in/api/collections",
+        "_meta": {
+          "powered_by": "ReqRes",
+          "docs_url": "https://app.reqres.in/documentation",
+          "upgrade_url": "https://app.reqres.in/upgrade",
+          "example_url": "https://app.reqres.in/examples/notes-app",
+          "variant": "v1_a",
+          "message": "API key invalid or revoked. Create a new key in API Keys.",
+          "cta": {
+            "label": "Get a key",
+            "url": "https://app.reqres.in/api-keys"
+          },
+          "context": "invalid_key"
+        }
+      }
+    },
+    {
+      "type": "ui",
+      "input": "OPEN_DEMO_SITE",
+      "status": "PASS",
+      "output": "Site opened"
+    },
+    {
+      "type": "ui",
+      "input": "LOGIN_PAGE_CHECK",
+      "status": "PASS",
+      "output": " You logged into a secure area!\n\u00d7"
+    }
+  ],
+  "validation": [
+    {
+      "input": "GET users list",
+      "ai_analysis": {
+        "status": "FAIL",
+        "reason": "missing api key",
+        "category": "auth",
+        "fix": "add x-api-key header with a valid API key or use Bearer token for app users.",
+        "confidence": 1.0
+      },
+      "score": 100
+    },
+    {
+      "input": "GET single user",
+      "ai_analysis": {
+        "status": "FAIL",
+        "reason": "missing api key",
+        "category": "auth",
+        "fix": "add x-api-key header with a valid API key or use Bearer token for app user endpoints.",
+        "confidence": 1.0
+      },
+      "score": 100
+    },
+    {
+      "input": "POST login",
+      "ai_analysis": {
+        "status": "FAIL",
+        "reason": "missing api key",
+        "category": "auth",
+        "fix": "Add x-api-key header with valid API key or use Bearer token for app user calls.",
+        "confidence": 1.0,
+        "docs_url": "https://app.reqres.in/docs#authentication"
+      },
+      "score": 100
+    },
+    {
+      "input": "OPEN_DEMO_SITE",
+      "ai_analysis": {
+        "status": "PASS",
+        "reason": "short reason not applicable as no failure occurred.",
+        "category": "system",
+        "fix": "none required for this test case.",
+        "confidence": 1.0
+      },
+      "score": 100
+    },
+    {
+      "input": "LOGIN_PAGE_CHECK",
+      "ai_analysis": {
+        "status": "FAIL",
+        "reason": "Incorrect login message displayed.",
+        "category": "ui",
+        "fix": "Display 'You have successfully logged in.' instead of the current message.",
+        "confidence": 0.95
+      },
+      "score": 95
+    }
+  ]
+}
